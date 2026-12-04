@@ -240,6 +240,10 @@ def find_delayed_channel2_peaks(
     time_us: np.ndarray,
     channel2_inverted: np.ndarray,
     channel2_noise: float,
+    minimum_amplitude_v: float = 0.0,
+    *,
+    search_start_us: float | None = None,
+    retain_all: bool = False,
 ) -> list[dict]:
     """
     Find delayed pulse candidates in channel 2.
@@ -259,7 +263,11 @@ def find_delayed_channel2_peaks(
         Candidate pulse properties, ordered by decreasing prominence.
     """
 
-    search_mask = (time_us >= DECAY_SEARCH_START_US) & (time_us <= DECAY_SEARCH_END_US)
+    if not np.isfinite(minimum_amplitude_v) or minimum_amplitude_v < 0:
+        raise ValueError("minimum_amplitude_v must be finite and nonnegative.")
+
+    start_us = DECAY_SEARCH_START_US if search_start_us is None else search_start_us
+    search_mask = (time_us >= start_us) & (time_us <= DECAY_SEARCH_END_US)
 
     search_time = time_us[search_mask]
     search_signal = channel2_inverted[search_mask]
@@ -286,7 +294,7 @@ def find_delayed_channel2_peaks(
 
     peaks, properties = find_peaks(
         search_signal,
-        height=DELAYED_HEIGHT_SIGMA * channel2_noise,
+        height=max(DELAYED_HEIGHT_SIGMA * channel2_noise, minimum_amplitude_v),
         prominence=(DELAYED_PROMINENCE_SIGMA * channel2_noise),
         distance=minimum_distance_samples,
         width=minimum_width_samples,
@@ -323,7 +331,7 @@ def find_delayed_channel2_peaks(
         reverse=True,
     )
 
-    if ONE_CANDIDATE_PER_EVENT:
+    if ONE_CANDIDATE_PER_EVENT and not retain_all:
         return candidates[:1]
 
     return candidates
@@ -394,6 +402,7 @@ def analyze_event(
     time: np.ndarray,
     channel1: np.ndarray,
     channel2: np.ndarray,
+    minimum_delayed_amplitude_v: float = 0.0,
 ) -> list[dict]:
     """
     Analyze one complete ROOT acquisition event.
@@ -444,6 +453,18 @@ def analyze_event(
                 "event_index": event_index,
                 "accepted": False,
                 "rejection_reason": "insufficient_samples",
+            }
+        ]
+
+    # Non-finite ADC samples can otherwise survive robust baseline estimation
+    # or make the coincidence veto silently treat an invalid window as empty.
+    if not all(np.all(np.isfinite(values)) for values in (time, channel1, channel2)):
+        return [
+            {
+                "file": file_name,
+                "event_index": event_index,
+                "accepted": False,
+                "rejection_reason": "nonfinite_samples",
             }
         ]
 
@@ -505,6 +526,7 @@ def analyze_event(
         time_us,
         channel2_inverted,
         channel2_noise,
+        minimum_amplitude_v=minimum_delayed_amplitude_v,
     )
 
     if not delayed_candidates:
@@ -547,6 +569,9 @@ def analyze_event(
             "channel1_noise_std_v": channel1_noise,
             "channel2_noise_std_v": channel2_noise,
         }
+
+        if minimum_delayed_amplitude_v > 0:
+            result["minimum_delayed_amplitude_v"] = minimum_delayed_amplitude_v
 
         results.append(result)
 

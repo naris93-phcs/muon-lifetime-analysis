@@ -1,482 +1,172 @@
 # Cosmic Muon Lifetime Analysis
 
 <p align="center">
-  <a href="https://github.com/naris93-phcs/muon-lifetime-analysis/releases">
-    <img src="https://img.shields.io/badge/Version-v3.0-6f42c1?style=for-the-badge" alt="Version">
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Data-ROOT-00A7E1?style=for-the-badge" alt="ROOT Data">
+  <a href="https://github.com/naris93-phcs/muon-lifetime-analysis/releases"><img src="https://img.shields.io/badge/Version-v4.0.0-6f42c1?style=for-the-badge" alt="v4.0.0"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10 or later">
+  <img src="https://img.shields.io/badge/Data-ROOT-00A7E1?style=for-the-badge" alt="ROOT">
   <img src="https://img.shields.io/badge/Analysis-Uproot-orange?style=for-the-badge" alt="Uproot">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT License">
-  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="MIT"></a>
 </p>
 
-<p align="center">
-  <img src="images/muon_lifetime_analysis_banner.png"
-       alt="Cosmic Muon Lifetime Analysis workflow"
-       width="100%">
-</p>
+<p align="center"><img src="images/muon_lifetime_analysis_banner.svg" alt="Cosmic muon lifetime analysis workflow" width="100%"></p>
 
-> **End-to-end scientific software for estimating the lifetime of atmospheric cosmic-ray muons from real scintillation detector waveform data.**
+A modular Python workflow for reconstructing delayed-pulse candidates in scintillator ROOT waveforms, calibrating detector-related early-pulse rejection, and estimating a finite-window exponential lifetime.
 
-This project implements a complete data-analysis framework for experimental particle physics, transforming raw oscilloscope waveforms stored in **ROOT** format into statistically validated muon lifetime measurements.
+**Nominal calibrated candidate lifetime: τ = 2.106 ± 0.094 μs (statistical uncertainty only), fitted over 0.8–6 μs.** The original selection gives 1.034107 ± 0.013942 μs. Detector background, acceptance and residual-background uncertainty remain; this is not an unbiased precision lifetime measurement.
 
-The software performs the entire analysis workflow automatically, including waveform processing, stopped-muon candidate identification, detector quality control, maximum-likelihood lifetime estimation, validation studies and publication-quality figures, detector diagnostics and statistical visualizations.
-
----
-
-## Highlights
-
-- Processing of real scintillation-detector waveforms stored in ROOT files.
-- Automated identification of stopped-muon decay candidates.
-- Coincidence-based event rejection and detector quality control.
-- Modular and reusable scientific Python architecture.
-- Unbinned maximum-likelihood lifetime estimation.
-- Exponential-tail and fit-range stability studies.
-- Automatic generation of accepted and rejected event diagnostics.
-- Reproducible analysis of multiple experimental runs.
-
----
+This documentation describes v4.0.0. Experimental raw data are not distributed in this release. Historical raw oscilloscope CSV blobs remain in Git history; removing their current-tree copies does not remove those blobs. The included calibration applies only to its exact, fingerprinted dataset.
 
 ## Contents
 
-- [Physics Motivation](#physics-motivation)
-- [Experimental Setup](#experimental-setup)
-- [Repository Structure](#repository-structure)
+- [Scientific motivation and setup](#scientific-motivation-and-setup)
+- [Reconstruction and calibration](#reconstruction-and-calibration)
+- [Lifetime estimation](#lifetime-estimation)
+- [Results and limitations](#results-and-limitations)
 - [Installation](#installation)
-- [Usage](#usage)
-- [Analysis Pipeline](#analysis-pipeline)
-- [Detector Algorithm](#detector-algorithm)
-- [Statistical Analysis](#statistical-analysis)
-- [Performance & Results](#performance--results)
-- [Detector Validation](#detector-validation)
-- [Future Improvements](#future-improvements)
-- [Software Stack](#software-stack)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
-- [Citation](#citation)
+- [Data availability and ROOT schema](#data-availability-and-root-schema)
+- [Calibrated workflow](#calibrated-workflow)
+- [Legacy workflow](#legacy-workflow)
+- [Testing and validation](#testing-and-validation)
+- [Repository structure](#repository-structure)
 
----
+## Scientific motivation and setup
 
-# Physics Motivation
+Cosmic-ray muons can stop in scintillating material and subsequently decay. A delayed electron or positron can produce a second light pulse. The free positive-muon lifetime is approximately 2.197 μs, but a detector candidate spectrum also depends on stopping material, negative-muon capture, trigger/acquisition selection, electronics response and reconstruction efficiency.
 
-Atmospheric cosmic-ray muons are continuously produced when high-energy primary cosmic rays interact with nuclei in the Earth's atmosphere.
+<p align="center"><img src="images/experimental_setup_diagram.svg" alt="Scintillator, PMT and coincidence acquisition schematic" width="92%"></p>
 
-A fraction of these muons lose enough energy to stop inside a scintillation detector before decaying according to
+The repository's ROOT workflow treats both channels as negative-going signals: prompt activity in both validates an event; a delayed CH2 peak is searched for, with CH1 used for a coincidence veto. Some prompt waveforms are logic-like or saturated. The schematic does not replace run-specific wiring, gain or trigger documentation, and the CSV-era channel assignments must not be assumed to apply to ROOT data.
 
-**μ⁻ → e⁻ + ν̄ₑ + νμ**
-
-or
-
-**μ⁺ → e⁺ + νₑ + ν̄μ**
-
-The characteristic lifetime of a free muon is approximately **2.197 μs**.
-
-Experimentally measuring this quantity, however, is considerably more challenging than simply fitting an exponential distribution. It requires identifying genuine stopped-muon events among thousands of detector waveforms while rejecting noise, accidental coincidences and detector artefacts.
-
-This repository provides an end-to-end framework that automates this process, from raw waveform acquisition to statistical lifetime estimation, while exposing every intermediate analysis step for validation and quality control.
-
----
-
-# Experimental Setup
-
-The detector consists of plastic scintillators instrumented with photomultiplier tubes (PMTs). Detector signals are digitized using a digital oscilloscope and stored as ROOT files for offline analysis.
-
-For every recorded waveform, the analysis searches for the characteristic signature of a stopped cosmic-ray muon:
-
-1. A muon enters the detector and deposits its remaining kinetic energy.
-2. The muon comes to rest inside the scintillator.
-3. After a short delay, the muon decays.
-4. The emitted decay electron produces a second scintillation pulse.
-5. The time difference between both pulses is interpreted as the measured decay time.
-
-Only events satisfying all detector-selection criteria are accepted for the final statistical analysis.
-
-
-<p align="center">
-  <img src="images/experimental_setup_diagram.png"
-       alt="Experimental setup for the cosmic muon lifetime measurement"
-       width="92%">
-</p>
-
-<p align="center">
-  <b>Figure 1.</b> Schematic of the two-scintillator detector, PMT readout, coincidence trigger and oscilloscope acquisition chain.
-</p>
-
----
-
-# Repository Structure
+## Reconstruction and calibration
 
 ```text
-muon-lifetime-analysis
-│
-├── data/
-│   └── ROOT waveform files
-│
-├── diagnostics/
-│   └── Detector validation scripts
-│
-├── images/
-│   ├── muon_lifetime_analysis_banner.png
-│   ├── experimental_setup_diagram.png
-│   └── results/
-│       ├── exponential_tail_fit.png
-│       ├── fit_range_stability.png
-│       ├── accepted_event_example.png
-│       └── rejected_event_example.png
-│
-├── results/
-│   └── Generated analysis outputs (gitignored)
-│
-├── src/
-│   ├── analysis.py
-│   ├── config.py
-│   ├── detector.py
-│   ├── io.py
-│   ├── pipeline.py
-│   ├── reporting.py
-│   └── workflow.py
-│
-├── main.py
-├── validate_runs.py
-├── README.md
-└── requirements.txt
+ROOT arrays → baseline and noise → prompt validation → delayed CH2 peaks
+            → optional run-specific amplitude floor → prominence ranking
+            → CH1 veto → accepted candidate times → likelihood and validation
 ```
 
----
+The production detector uses a pretrigger median and MAD noise estimate before −0.10 μs. Prompt excursions in both channels must exceed 20 noise sigmas in −0.10–0.20 μs. The delayed search covers 0.8–9 μs, requiring height and prominence of six noise sigmas, at least 40 ns peak separation and 2 ns half-prominence width. The strongest surviving prominence is selected. CH1 vetoes it only when its excursion within ±40 ns exceeds both eight noise sigmas and 20% of the CH2 amplitude. Times are scope timestamps, without event-specific prompt subtraction.
 
-# Installation
+Independent qualitative experimental information supports small detector-related early pulses, especially around 0.5–1.0 μs. It does not specify a threshold or mechanism. The maintained calibration command therefore measures each run's qualifying CH2 control peaks at **0.4 ≤ t < 0.8 μs**, using the same baseline/trigger and pulse requirements and a 0.3 μs control-search start. The amplitude floor is their **95th percentile**. No fitted lifetime or reference lifetime enters this calculation.
+
+Calibrated peaks must satisfy `height >= max(6 × noise, run amplitude floor)` before ranking. The other detector and fit settings are unchanged. Rejected peaks do not stop the search; however, in this dataset the calibrated selection principally removes small-pulse events rather than recovering additional later decays.
+
+Controls are background-enriched, not pure noise. A 95th-percentile floor is an operational rejection criterion, not a 95% purity claim. Each profile records the control method, detector settings, thresholds, record counts, file sizes and SHA-256 fingerprints. Missing/changed files, renamed files, incompatible settings, invalid thresholds and unbound older profiles fail before calibrated analysis creates outputs. Exclusions are explicit in run metadata.
+
+## Lifetime estimation
+
+The unbinned likelihood is normalized to both fit limits, `a = 0.8 μs` and `b = 6 μs`:
+
+```math
+f(t | τ,a,b) = exp[-(t-a)/τ] / {τ [1-exp(-(b-a)/τ)]}.
+```
+
+The estimator minimizes `N log τ + sum(t-a)/τ + N log[1-exp(-(b-a)/τ)]`. Statistical errors use local likelihood curvature. The code does not estimate lifetime by the uncorrected sample mean. The 9 μs upper-window result is a sensitivity check, not the nominal measurement.
+
+## Results and limitations
+
+| Quantity | Legacy baseline | Calibrated |
+|---|---:|---:|
+| Accepted candidates in search window | 6,962 | 1,419 |
+| Candidates fitted over 0.8–6 μs | 6,611 | 1,310 |
+| Lifetime, μs | 1.034107 ± 0.013942 | **2.105558 ± 0.093866** |
+
+All 19 local files were assessed. Eighteen support the analysis; the remaining file has zero CH1 throughout and an initial channel-length mismatch. Its data were not repaired or invented.
+
+![Original and calibrated distributions and residuals](docs/results/figures/calibrated_before_after_residuals.png)
+
+The calibrated sample passes the conditional refitted exponential goodness-of-fit check (KS bootstrap p≈0.59) and run-slope consistency check (approximate p≈0.72). Control quantiles, area cuts, split-sample calibration, lower/upper fit windows and pulse injections were examined.
+
+![Calibrated injection recovery and fit-window stability](docs/results/figures/calibrated_efficiency_stability.png)
+
+Recovery in 685 representative valid-trigger waveforms is about 99.85% across tested delays for measured templates at 1.5 or twice the floor. Near-threshold recovery has some time dependence. The unknown physical amplitude spectrum prevents a universal efficiency correction. Residual-background fits remain weakly constrained. The statistical error excludes selection/acceptance uncertainty; systematic sensitivity studies are not a calibrated total error budget.
+
+Not all rejected candidates are noise, and not all retained candidates are genuine decays. Negative-muon capture, channel interpretation, prompt timing offsets, saturation and acquisition preselection remain relevant. Goodness of fit does not prove sample purity. See the [accepted scientific report](docs/scientific-report.md), [all-run summary](docs/results/tables/run_before_after.csv), [historical investigation](docs/history/20261030-investigation.md), and [reproduction guide](docs/reproduction.md).
+
+## Installation
+
+Python ≥3.10 is declared compatible. Installation and synthetic tests were verified on Python 3.14.6 only; Python 3.10 and 3.12 interpreters were unavailable locally and remain unverified. `requirements-lock.txt` records the tested Python 3.14 environment, not a cross-version lock.
 
 ```bash
 git clone https://github.com/naris93-phcs/muon-lifetime-analysis.git
-
 cd muon-lifetime-analysis
-
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
----
-
-## Data availability
-
-
-The experimental ROOT waveform files used in this analysis are not included in the repository due to their large size.
-
-The analysis pipeline is designed to operate on compatible scintillation-detector ROOT files containing:
-
-Time array
-Detector channel 1 waveform
-Detector channel 2 waveform
-
-The repository provides the complete analysis pipeline and software implementation, but not the original experimental dataset.
-
-Researchers with compatible detector data can adapt the configuration and use the pipeline for their own analyses.
-
-
-# Usage
-
-Place compatible ROOT files in the configured local data directory before running the analysis.
-
-Run the complete analysis pipeline:
+Activate with `.venv\Scripts\Activate.ps1` in PowerShell, or `source .venv/bin/activate` on Linux/macOS, then:
 
 ```bash
-python main.py
+python -m pip install -e ".[dev]"
+python -m src --version
 ```
 
-Run the validation suite:
+`muon-lifetime` is also installed as a console entry point. For the exact checked environment, use `python -m pip install -r requirements-lock.txt` before installing the project; the lock is Python/platform specific, while `pyproject.toml` provides compatible dependency ranges.
+
+## Data availability and ROOT schema
+
+Raw ROOT/CSV waveforms, event-level candidate tables and exploratory private outputs are not shipped. Supply your own private directory with `--data-dir`.
+
+Each ROOT file must contain the latest `t1` tree cycle with numeric arrays:
+
+| Branch | Meaning | Units |
+|---|---|---|
+| `time` | Strictly increasing sample times relative to scope zero | seconds |
+| `channel1` | CH1 waveform | volts |
+| `channel2` | CH2 waveform | volts |
+
+Arrays must have matching lengths per event. Non-finite samples are rejected, and usable pretrigger samples must exist. Baseline noise must be measurable. Generation counts invalid records; the legacy-compatible production loader skips a file if it encounters malformed array lengths. The waveform schema alone does not establish compatible detector wiring or trigger behavior. See [data guidance](data/README.md).
+
+## Calibrated workflow
+
+Generate a new calibration for your compatible detector dataset:
 
 ```bash
-python validate_runs.py
+python -m src calibrate --data-dir /path/to/private/root --output calibration.local.json
+python -m src analyze --data-dir /path/to/private/root --calibration calibration.local.json --output-dir results/calibrated
+python -m src validate --candidates results/calibrated/accepted_candidates.csv --output-dir results/calibrated/validation
 ```
 
----
+Paths are examples to replace with your actual private directory; the commands and arguments are implemented. Output files/directories must not already exist. Calibration must be independently assessed for each detector/dataset; generation does not establish that the early region is a pure background sample.
 
-# Analysis Pipeline
+The [reviewed experimental profile](calibrations/experimental_2023_2024.json) preserves the accepted thresholds and is bound to the exact 19 original files. It will refuse other data, even files renamed to match. Do not edit fingerprints to bypass compatibility checks.
 
-The software follows a modular end-to-end analysis pipeline that separates detector logic, statistical analysis, reporting and data input/output into independent components.
+## Legacy workflow
+
+```bash
+python -m src analyze --selection legacy --data-dir /path/to/private/root --output-dir results/legacy
+```
+
+`python main.py --data-dir /path/to/private/root --output-dir results/legacy` remains a compatibility entry point for the original ROOT selection. `validate_runs.py` and the old calibrated-run entry point remain thin wrappers; the maintained workflow is `python -m src`.
+
+## Testing and validation
+
+```bash
+python -m unittest discover -s tests -v
+python -m flake8 src tests main.py validate_runs.py diagnostics tools
+git diff --check
+```
+
+Tests create small, explicitly synthetic ROOT fixtures in temporary directories. They require no experimental data. They cover finite/length checks, trigger and veto behavior, original/calibrated selection, continued search, calibration fingerprints and invalid profiles, finite-window likelihood, output isolation and CLI compatibility.
+
+The `validate` command produces per-run fit-range tables and residuals without reference-based automatic run rejection. Historical bootstrap goodness-of-fit, injection and systematic results are curated under `docs/results/`; the simple validation command does not claim to recalibrate a systematic uncertainty.
+
+## Repository structure
 
 ```text
-ROOT Waveforms
-       │
-       ▼
-+------------------+
-|     io.py        |
-| Waveform Loader  |
-+------------------+
-       │
-       ▼
-+------------------+
-|   detector.py    |
-| Pulse Detection  |
-+------------------+
-       │
-       ▼
-+------------------+
-|   pipeline.py    |
-| Candidate Logic  |
-+------------------+
-       │
-       ▼
-+------------------+
-|   analysis.py    |
-| Statistical Fit  |
-+------------------+
-       │
-       ▼
-+------------------+
-|  reporting.py    |
-| Figures & Tables |
-+------------------+
-       │
-       ▼
-Results
+calibrations/               reviewed dataset-bound example profile
+src/                       detector, IO, calibration, likelihood, workflow, CLI
+tests/                    synthetic regression suite (no experimental data)
+diagnostics/               compatibility entry point
+docs/                     science, reproduction, release preparation
+  results/figures/          curated derived figures
+  results/tables/           lightweight aggregate numerical evidence
+images/                    existing banner and setup visual identity
+data/README.md             private-data schema guidance
+main.py, validate_runs.py   legacy-compatible wrappers
+pyproject.toml              installable package and console entry point
+requirements-lock.txt      checked environment pins
 ```
 
-This modular design makes each stage of the analysis independently testable, easier to validate and straightforward to extend for future detector configurations or analysis techniques.
+## Citation and license
 
----
-
-# Statistical Analysis
-
-The accepted decay-time candidates are analysed using maximum-likelihood estimation (MLE) to estimate the characteristic muon lifetime.
-
-The analysis does not rely on a single fit result alone. Instead, it evaluates how the inferred lifetime changes when different lower fit boundaries are applied to the decay-time distribution.
-
-This approach makes it possible to identify detector and reconstruction effects that predominantly influence the earliest accepted events and provides a more transparent interpretation of the final result.
-
----
-
-## Exponential Tail Analysis
-
-For an ideal detector, the decay-time distribution of stopped muons is expected to follow an exponential decay law.
-
-In the experimental dataset, however, the earliest accepted events contain additional structure that is not fully described by a single exponential model. For this reason, the late-time region of the distribution is studied separately.
-
-An exponential model is fitted to the tail of the spectrum beginning at:
-
-**t ≥ 1.5 μs**
-
-The fitted model is then extrapolated backwards towards earlier decay times. This allows the observed distribution to be compared directly with the behaviour expected from the late-time exponential component.
-
-<p align="center">
-<img src="images/figures/exponential_tail_fit.png" width="900">
-</p>
-
-<p align="center">
-<b>Figure 2.</b> Exponential model fitted to the late-time region of the accepted decay-time distribution. The fitted tail is extrapolated towards earlier times, revealing an excess of short-delay events relative to the exponential expectation.
-</p>
-
-The backward extrapolation shows that the number of events observed at short delay times is larger than predicted by the late-time exponential model.
-
-This early-time excess is consistent with detector-response, triggering, pulse-reconstruction, or event-selection effects that become increasingly important close to the coincidence trigger.
-
-Rather than removing or hiding this behaviour, the analysis displays it explicitly so that the limitations of the measurement remain visible and scientifically interpretable.
-
----
-
-## Maximum-Likelihood Lifetime Estimation
-
-The characteristic lifetime is estimated using an unbinned maximum-likelihood method.
-
-For each selected fit interval, the estimator uses the individual reconstructed decay times rather than relying only on histogram bin contents.
-
-The nominal analysis range is:
-
-**0.80 μs ≤ t ≤ 6.00 μs**
-
-Within this interval, the analysis contains:
-
-**6,612 accepted decay candidates**
-
-The resulting lifetime estimate is:
-
-**τ = 1.0340 ± 0.0139 μs**
-
-The quoted uncertainty represents the statistical uncertainty associated with the selected event sample and fit interval.
-
-The measured value should therefore be interpreted as the result of the complete detector and reconstruction pipeline under the nominal event-selection criteria, rather than as a direct measurement of the free positive-muon lifetime.
-
----
-
-## Fit-Range Stability Study
-
-To evaluate the robustness of the lifetime estimate, the maximum-likelihood analysis is repeated using several lower fit boundaries while the upper boundary remains fixed.
-
-This procedure tests how strongly the inferred lifetime depends on the inclusion of early-time events.
-
-<p align="center">
-<img src="images/figures/fit_range_stability.png" width="850">
-</p>
-
-<p align="center">
-<b>Figure 3.</b> Fit-range stability study showing the estimated lifetime as a function of the lower fit boundary.
-</p>
-
-The resulting lifetime estimates are:
-
-| Lower fit boundary, t<sub>min</sub> (μs) | Estimated lifetime, τ (μs) |
-|---:|---:|
-| 0.80 | 1.0340 |
-| 1.00 | 1.0728 |
-| 1.20 | 1.2964 |
-| 1.50 | 1.7753 |
-| 2.00 | 1.9559 |
-
-The estimated lifetime increases as the lower fit boundary is shifted towards later decay times.
-
-This trend indicates that the earliest part of the reconstructed distribution is not governed solely by the physical decay law. Instead, it is influenced by the time-dependent efficiency of the detector and reconstruction algorithm.
-
-At larger lower-cut values, the fit becomes less sensitive to these early-time effects and moves closer to the expected free-muon lifetime. However, the number of available events is simultaneously reduced, increasing the statistical uncertainty.
-
-The fit-range study therefore provides an essential systematic cross-check and demonstrates the balance between reducing detector bias and retaining sufficient statistical precision.
-
----
-
-## Interpretation of the Result
-
-The analysis shows that the reconstructed decay-time distribution contains two clearly distinguishable regimes:
-
-- an early-time region affected by detector and reconstruction effects,
-- and a later-time region that more closely follows exponential decay behaviour.
-
-The nominal result provides the most statistically precise estimate under the default selection criteria, while the tail analysis and fit-range study reveal the systematic dependence of the measurement on the chosen fitting interval.
-
-This distinction is important because it prevents the reported lifetime from being presented as an isolated number without context.
-
-The software therefore reports not only the estimated lifetime, but also the diagnostic information required to understand how that value was obtained and why it changes under different analysis choices.
-
----
-
-# Performance & Results
-
-The complete analysis was performed on a dataset consisting of ROOT waveform files acquired with a two-scintillator cosmic-ray detector.
-
-The software automatically processed all detector files, reconstructed candidate stopped-muon decays, performed event classification and estimated the muon lifetime using an unbinned maximum-likelihood approach.
-
-The final analysis produced the following summary:
-
-| Metric | Value |
-|:---|---:|
-| ROOT files processed | 18 |
-| Files skipped | 1 |
-| Total detector candidates | 25,495 |
-| Accepted decay candidates | 6,963 |
-| Rejected candidates | 18,532 |
-| Events used in nominal fit | 6,612 |
-| Nominal fit range | 0.80–6.00 μs |
-| Estimated lifetime | **1.0340 ± 0.0139 μs** |
-
-The complete analysis pipeline executes automatically, producing detector diagnostics, event-classification figures, statistical summaries and lifetime estimates without manual intervention.
-
----
-
-# Detector Validation
-
-Reliable lifetime measurements require not only a robust statistical analysis but also a thoroughly validated event-selection algorithm.
-
-For this reason, the detector pipeline was validated independently before performing the final lifetime estimation. Every stage of the reconstruction was visually inspected and tested using dedicated diagnostic outputs generated automatically during the analysis.
-
-The validation procedure included:
-
-- verification of trigger identification,
-- pulse detection and peak reconstruction,
-- coincidence and veto logic,
-- accepted and rejected event inspection,
-- detector-response diagnostics,
-- exponential-tail consistency checks,
-- fit-range stability studies.
-
-Rather than treating the detector as a "black box", the reconstruction process remains fully transparent. Intermediate products are saved throughout the analysis, allowing individual events to be reviewed and detector decisions to be verified visually.
-
-This validation strategy provides confidence that the reported lifetime estimate reflects the behaviour of the reconstruction pipeline and allows potential detector-induced systematic effects to be identified and investigated.
-The diagnostic outputs generated by the software are intended not only for debugging but also for long-term detector development. As additional datasets become available, the same validation framework can be reused without modifying the analysis pipeline, ensuring reproducibility across future measurements.
-
-## Accepted Event Example
-
-<p align="center">
-  <img src="images/figures/accepted_event_example.png"
-       alt="Accepted stopped-muon decay candidate"
-       width="95%">
-</p>
-
-<p align="center">
-  <b>Figure 4.</b> Example of an accepted delayed-pulse candidate. The upper panel shows the complete post-trigger waveform, while the lower panel magnifies the local coincidence-veto window around the selected decay pulse. The candidate is retained because the delayed pulse is significant in Channel 2 and no sufficiently strong simultaneous veto pulse is observed in Channel 1.
-</p>
-
-## Rejected Event Example
-
-<p align="center">
-  <img src="images/figures/rejected_event_example.png"
-       alt="Rejected delayed-pulse candidate"
-       width="95%">
-</p>
-
-<p align="center">
-  <b>Figure 5.</b> Example of a rejected delayed-pulse candidate. A strong simultaneous pulse is present in Channel 1 at the candidate time, activating the coincidence-veto criterion and preventing the event from entering the lifetime sample.
-</p>
-
----
-
-# Future Improvements
-
-The current implementation provides a complete and reproducible workflow for stopped-muon lifetime analysis. Nevertheless, several extensions could further improve the precision, robustness and applicability of the software.
-
-Potential future developments include:
-
-- Detector efficiency corrections.
-- Dead-time and trigger-efficiency studies.
-- Bootstrap and Monte Carlo uncertainty estimation.
-- Bayesian lifetime inference.
-- Automatic detector calibration routines.
-- Pulse-shape classification using machine learning.
-- Native ROOT/C++ implementation for large-scale datasets.
-- Support for additional detector geometries and acquisition systems.
-- Parallel processing for high-statistics analyses.
-- GPU-accelerated waveform processing for very large datasets.
-
-The modular architecture of the repository allows these features to be incorporated with minimal changes to the existing analysis pipeline.
-
----
-
-# Software Stack
-
-The project is built entirely with open-source scientific computing tools.
-
-- Python
-- NumPy
-- SciPy
-- Matplotlib
-- Uproot
-- Awkward Array
-- pathlib
-
----
-
-# Acknowledgements
-
-This project was developed as part of experimental particle physics studies within the MSc programme in **Subatomic Physics and Technological Applications** at the **Aristotle University of Thessaloniki (AUTH)**.
-
-The analysis relies on the open-source scientific Python ecosystem, whose tools make reproducible research and detector-data analysis possible.
-
----
-
-## Contributing
-
-Contributions, suggestions and discussions are welcome.
-Please open an issue or submit a pull request to help improve the project.
-
----
-
-# License
-
-This project is released under the MIT License.
-
-# Citation
-
-If you use this software in scientific work, please cite:
-
-**Naris D.**
-*Cosmic Muon Lifetime Analysis.*
-GitHub repository, 2026.
-Version 3.0.
+Use [CITATION.cff](CITATION.cff) when citing the software. Code is distributed under the [MIT license](LICENSE); that software license does not grant rights to the private experimental dataset. See the [v4.0.0 release notes](docs/release/v4.0.0.md) for changes and release limitations.

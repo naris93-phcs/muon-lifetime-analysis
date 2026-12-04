@@ -1,0 +1,92 @@
+{
+  "proposed_version": "4.0.0",
+  "experimental_reproduction": {
+    "legacy": {
+      "accepted": 6962,
+      "fit_events": 6611,
+      "tau_us": 1.0341072754010292,
+      "stat_error_us": 0.013941585846564478,
+      "all_candidate_and_summary_tables_bitwise_numerically_identical": true,
+      "validation_outputs_present": true
+    },
+    "calibrated": {
+      "accepted": 1419,
+      "fit_events": 1310,
+      "tau_us": 2.10555784004487,
+      "stat_error_us": 0.09386560973655923,
+      "all_candidate_and_summary_tables_bitwise_numerically_identical": true,
+      "validation_outputs_present": true
+    }
+  },
+  "likelihood_source_unchanged": true,
+  "configuration_source_unchanged": true,
+  "reviewed_thresholds_unchanged": true,
+  "calibration_generation": {
+    "reviewed_floors_bitwise_unchanged": true,
+    "generator_max_threshold_difference_v": 8.326672684688674e-17,
+    "dataset_fingerprints_exact": true,
+    "control_counts_exact": true,
+    "calibrated_files": 18,
+    "assessed_files": 19,
+    "note": "Reviewed thresholds came through historical CSV serialization; direct float64 generation agrees to machine precision. Applied reviewed values remain exactly unchanged."
+  },
+  "synthetic_tests_passed": 20,
+  "python": "Python 3.14.6",
+  "original_git_head_unchanged": "e6cb782b5fa404ad2e7e3744be0618774d95825a",
+  "nothing_staged": true,
+  "archive_verification": {
+    "snapshot_files": 856,
+    "ROOT_files": 19,
+    "all_hashes_verified": true
+  },
+  "limitations": "Statistical errors only; detector/selection/acceptance/background limitations remain. Derived-data sharing approval is still required before publication.",
+  "package_validation": {
+    "version": "4.0.0",
+    "isolated_import": true,
+    "wheel_files": 18,
+    "no_private_or_raw_files": true,
+    "wheel_sha256": "bf4ec26c9526b671e32cd7785b7e38144fe87e34c3dcc315657004f6715276dd",
+    "final_polished_wheel_sha256": "41bb53042a0c1c4ef61c35ce44f0f4fd0d1f9ddb7ffb362d64f0e0220cb4b13c",
+    "final_polished_wheel_metadata_verified": true
+  },
+  "editable_install_passed": true,
+  "lint_passed": true,
+  "svg_previews_visually_checked": true,
+  "README_external_links_verified": true,
+  "final_prepublication": {
+    "date": "2026-12-04",
+    "scientific_file_hashes_unchanged": 26,
+    "synthetic_tests_passed": 20,
+    "python_tested": [
+      "3.14.6"
+    ],
+    "python_declared": ">=3.10",
+    "python_3_10_3_12": "Unavailable locally; not tested",
+    "no_existing_environment_changes": true,
+    "main_vs_investigation_commits": [
+      0,
+      1
+    ],
+    "local_remote_branch_divergence": {
+      "main": [
+        0,
+        0
+      ],
+      "investigation/lifetime-bias": [
+        0,
+        0
+      ]
+    },
+    "proposed_branch_exists": false,
+    "v4_0_0_tag_exists": false,
+    "public_v4_0_0_release_exists": false,
+    "github_cli": "Not installed; authentication and owner-only drafts unverified",
+    "historical_raw_csv_files_public_on_remote_main": 180,
+    "historical_raw_csv_bytes": 41368792,
+    "archive_hash_reverification": true,
+    "bundle_verified": true,
+    "publication_rights_approved": false,
+    "git_mutations_authorized": false,
+    "isolated_build_and_separate_target_install": true
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmic-muon-lifetime-analysis"
+version = "4.0.0"
+description = "Dataset-calibrated cosmic muon candidate lifetime analysis"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "Dimitris Naris"}]
+dependencies = [
+  "numpy>=2.0,<3", "scipy>=1.13,<2", "pandas>=2.2,<4",
+  "matplotlib>=3.8,<4", "uproot>=5.3,<6", "awkward>=2.6,<3"
+]
+
+[project.optional-dependencies]
+dev = ["flake8>=7,<8", "black>=24"]
+
+[project.scripts]
+muon-lifetime = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.black]
+target-version = ["py310"]

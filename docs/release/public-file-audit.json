@@ -1,0 +1,350 @@
+{
+  "public_files_audited": 66,
+  "proposed_staging_paths": 282,
+  "total_public_bytes": 2558671,
+  "checks": [
+    "private/generated paths",
+    "large files",
+    "curated CSV scope",
+    "UTF-8 text",
+    "machine paths",
+    "credential patterns",
+    "SVG XML",
+    "local Markdown/HTML links and anchors"
+  ],
+  "problems": [],
+  "files": [
+    {
+      "path": ".flake8",
+      "bytes": 59,
+      "sha256": "33e8f9d44cfe78a5bb4935514272081c70fcc08d133496f724648a9bca3b69ec"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 259,
+      "sha256": "0367a24b76d7301dbc51c6212e3fec9b046760fb703136f0faba880b0587a7de"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 207,
+      "sha256": "70b8613ac24025b3780947e15359581dc14f36286c9b6c648af5b9956d33d35b"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1623,
+      "sha256": "327d3a5f7318f13577f5165729ce9e367c02e8dc6ac3e2f917146b4218c83c43"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 875,
+      "sha256": "e2e5a26b308863726348ca96679c50328106c56f3a8566cf46a3973f0a7f3e6f"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "d82ad84d0816edccdde65fc7bacbb9ed53e83f77da9f7731cba8d61cb111d933"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12844,
+      "sha256": "024e8264abd90d50289896ca22b0298ffef99053442a0a7ed4fccb0754383c9b"
+    },
+    {
+      "path": "calibrations/experimental_2023_2024.json",
+      "bytes": 7341,
+      "sha256": "5e78df05e37b1aa8ea224e21554feb25686845be70ba9617c7d339b85501ac28"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 390,
+      "sha256": "40961eea9f7ea74d2b3f0bf55a21d04c1d7d4717a1460dbef4cd1ee3e58b95bb"
+    },
+    {
+      "path": "diagnostics/detector_studies/run_amplitude_selection.py",
+      "bytes": 278,
+      "sha256": "6222be8260fb514d75ad452604f09e98738884875c1083070b7f116fcc55ae66"
+    },
+    {
+      "path": "docs/history/20261030-investigation.md",
+      "bytes": 13525,
+      "sha256": "8081ae99d0daa389b5954a0ba5e644523ceb5547f9e020d50dae86887062e5fb"
+    },
+    {
+      "path": "docs/release/PR_DESCRIPTION.md",
+      "bytes": 727,
+      "sha256": "a0ecec8546249c69aa016ea89b9a19f51fb68875ee6294761d5bdb5b0488ab7e"
+    },
+    {
+      "path": "docs/release/commands.md",
+      "bytes": 2694,
+      "sha256": "bac289407b5c18e4ed678d6ca18e350adea15aaad4d6444c042aabad4c0498b2"
+    },
+    {
+      "path": "docs/release/external-links.json",
+      "bytes": 1624,
+      "sha256": "67e82bc3370bc0995a60e80faa429627a052b918792c87810f10cb674a423e34"
+    },
+    {
+      "path": "docs/release/file-changes.json",
+      "bytes": 27118,
+      "sha256": "2d8a26076580adfb3f2ce1fa27ee59921a8d386392a8a10a4e64a496fb087e13"
+    },
+    {
+      "path": "docs/release/readiness.md",
+      "bytes": 8241,
+      "sha256": "95d135ff5052208404e6377446933b83a0d867c04aa14d4869235cef06ea5d13"
+    },
+    {
+      "path": "docs/release/staging-paths.txt",
+      "bytes": 12438,
+      "sha256": "4e36d94e0a68a2ce3779d32f914ad473a4e6664f4ca69f864e061fc238d1bfa2"
+    },
+    {
+      "path": "docs/release/v4.0.0.md",
+      "bytes": 2492,
+      "sha256": "6d5b91ba7c6d14c70b108207736faa08488c1a528c2ce93fc4b1b0b3394ffcee"
+    },
+    {
+      "path": "docs/release/validation.json",
+      "bytes": 3316,
+      "sha256": "9dcca9f548708fda20e6b21c8912d8ab2c1ad4eeb8ae0ff5995ceeae479e95af"
+    },
+    {
+      "path": "docs/reproduction.md",
+      "bytes": 4388,
+      "sha256": "36b4393f68cf836ae52eae5d3c97cd1716c9cc757a8b7e099e035076c472d6ed"
+    },
+    {
+      "path": "docs/results/figures/calibrated_before_after_residuals.png",
+      "bytes": 101024,
+      "sha256": "badf27ccb0fe6192af463e3c352b769f3ae16af4fd6e3feadec67297832b9843"
+    },
+    {
+      "path": "docs/results/figures/calibrated_efficiency_stability.png",
+      "bytes": 92795,
+      "sha256": "da994680c32df9f980cd3e96b3aa4b6043bca428e7be5dd7195bdb2ad2d2688f"
+    },
+    {
+      "path": "docs/results/figures/calibrated_waveforms.png",
+      "bytes": 1357193,
+      "sha256": "33936c31be24dac4b60aaa3d8a563c35e884b8b3f849e1cb45ff03a1f60f304c"
+    },
+    {
+      "path": "docs/results/figures/control_derived_cut_stability.png",
+      "bytes": 111924,
+      "sha256": "cbec86dbacd4bf786455d0169b654523445ec245cf91ad9c525ea0b719e5d19c"
+    },
+    {
+      "path": "docs/results/figures/early_timing_by_run.png",
+      "bytes": 295451,
+      "sha256": "576f29beca8e2b43c771e20c753a8457b0796ff17822d410dca0a6f5f3662d40"
+    },
+    {
+      "path": "docs/results/figures/late_background_model.png",
+      "bytes": 110336,
+      "sha256": "66f6226e76059aec9d1bea26cdb1dab161dc26a23d7341b6c86b738b2ff830b6"
+    },
+    {
+      "path": "docs/results/figures/mixture_model_sensitivity.png",
+      "bytes": 82768,
+      "sha256": "0de7cf959f45107b0ac49dcd9590d2c103b220cbb376e0a01ea33f217c15d88a"
+    },
+    {
+      "path": "docs/results/figures/pulse_observable_overlap.png",
+      "bytes": 172750,
+      "sha256": "e90db1c17627db4767e4ef87e01a50208631fbf8655c834837e120c92e1138ad"
+    },
+    {
+      "path": "docs/results/tables/calibrated_acceptance_sensitivity.csv",
+      "bytes": 372,
+      "sha256": "74613ed3a4cd548901a75db46c0c5f9f92a7ff98d3f02f3d159de9d7f113b33d"
+    },
+    {
+      "path": "docs/results/tables/calibrated_background_sensitivity.csv",
+      "bytes": 339,
+      "sha256": "0daa6995a6fdb541dd61663e1b6592f4d79d6b8842e01fa57c7be8fd4bd32a40"
+    },
+    {
+      "path": "docs/results/tables/calibrated_fit_diagnostics.csv",
+      "bytes": 893,
+      "sha256": "81901eeb29cf14bf2c750c207ed5761f03f67369d4e9e93d3b182a1147139f35"
+    },
+    {
+      "path": "docs/results/tables/calibrated_injection_efficiency.csv",
+      "bytes": 2445,
+      "sha256": "a37d551a5340648641fa6303378bcad0502c7ccedd4ae7ca6ba9d0d515b02383"
+    },
+    {
+      "path": "docs/results/tables/calibrated_residuals.csv",
+      "bytes": 5424,
+      "sha256": "d4c3d49fbfc299918c687399a768bb2280336339e23a5ea64108bad2cccd3a16"
+    },
+    {
+      "path": "docs/results/tables/control_cut_stability.csv",
+      "bytes": 7452,
+      "sha256": "18b5e3650c4284c57b98bda0c8c19f038e684a9db29fcbebb0a74c9cb56c6aa9"
+    },
+    {
+      "path": "docs/results/tables/control_derived_thresholds.csv",
+      "bytes": 6437,
+      "sha256": "084960cd64cabf44009a806fca21c41f16ddb864d4249bfd30ce1ac459fdbc03"
+    },
+    {
+      "path": "docs/results/tables/control_validation_summary.json",
+      "bytes": 497,
+      "sha256": "838a5b64d4ae364ffa4dc7b26cee85c35335dbc3af4c13ac3b28c24aee5bde14"
+    },
+    {
+      "path": "docs/results/tables/crossfit_validation.csv",
+      "bytes": 608,
+      "sha256": "4649c4c468baaa08c3c82c2e609e577edaa0f29843b81de416dc78bc47508c74"
+    },
+    {
+      "path": "docs/results/tables/run_before_after.csv",
+      "bytes": 2768,
+      "sha256": "0a550b9aec3d9ce9f7fcfa38ba2b891485ac9084a0261f27d6978a3f06aefae6"
+    },
+    {
+      "path": "docs/results/tables/timing_tie.json",
+      "bytes": 343,
+      "sha256": "fa9f431d08c10dc726dd829815a5aabb16639ffb523385e49e9ce9147beaefa8"
+    },
+    {
+      "path": "docs/scientific-report.md",
+      "bytes": 13425,
+      "sha256": "734196ffd1b9999245c1a1192422c214381ae66d04b0076ed3e0e244befe2e7e"
+    },
+    {
+      "path": "images/experimental_setup_diagram.svg",
+      "bytes": 1849,
+      "sha256": "8ea8b4132da68c365f02cc09d31ff1ab0378321f567f0773aeeeece7c5e0eb24"
+    },
+    {
+      "path": "images/muon_lifetime_analysis_banner.svg",
+      "bytes": 2061,
+      "sha256": "35f2c60b79e1a16f688df071e2986d54656d5d56e7ac4b54b17c4cd2bb6dfb49"
+    },
+    {
+      "path": "main.py",
+      "bytes": 318,
+      "sha256": "2a57909715477b420124514683c5d429d509d618abd11aac0727b9957e3e6317"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 704,
+      "sha256": "10299ba795a0d824ca731be5c7d321bf00e4f414e18c107b6744dfa6d959faac"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "bytes": 538,
+      "sha256": "4f1344ee19bca04e6a0da77898c6f0e709aad9bf205308a80d3451de640a2f65"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 94,
+      "sha256": "1a7351b6891bb12a0ff7d452f40dc5bbd8a508332a9ce2a0b91159d72af5e04a"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 60,
+      "sha256": "a31e9d990b3dd3d5602ef5b4f274b6b907280967738a0d02908ddb93368ff6d0"
+    },
+    {
+      "path": "src/__main__.py",
+      "bytes": 33,
+      "sha256": "d732ee89cefa78f112ab0e71ff14255dc8f131f58ba687aae2922aed7fd63e71"
+    },
+    {
+      "path": "src/analysis.py",
+      "bytes": 11071,
+      "sha256": "a1ddfa2317cbcef11c80b50cca581ea6c2bdc5e7272ee7c045bc1ac85700b0a7"
+    },
+    {
+      "path": "src/calibration.py",
+      "bytes": 8806,
+      "sha256": "0c02002ed87d59de4557256b264a3561c4ddc3203d78f4e17787384fa81672dd"
+    },
+    {
+      "path": "src/cli.py",
+      "bytes": 3779,
+      "sha256": "2eb31c8ecbf1f8556474fa0e120c10c3a9ff8195765ba8e7f63066bc0514a6b0"
+    },
+    {
+      "path": "src/config.py",
+      "bytes": 3211,
+      "sha256": "9e0efa2db8b55925d32edbf79d7b554f490c7bc44b413a4bee6a833a0dfe24cb"
+    },
+    {
+      "path": "src/detector.py",
+      "bytes": 15667,
+      "sha256": "f2ac6d7cc5c1eed448da68f70168ef303096a52ac9b40da2dc56969f4d523d61"
+    },
+    {
+      "path": "src/io.py",
+      "bytes": 7070,
+      "sha256": "46e94b6bcaebc9cfcdd8d6fe40aafc2990658c78093a087b3fe0078edc8bb4a6"
+    },
+    {
+      "path": "src/pipeline.py",
+      "bytes": 1197,
+      "sha256": "981b9f761dcbad1b447c8d7b5d048efb2a2c26457b5d176932de44b4469323c1"
+    },
+    {
+      "path": "src/reporting.py",
+      "bytes": 4347,
+      "sha256": "98ab007ab2624f0798c5a990b5199af50735f65f04fcb9f95f1818cd717012dc"
+    },
+    {
+      "path": "src/validation.py",
+      "bytes": 2584,
+      "sha256": "b6414a49808734d0a7bf11ac5c8329298a1e5b42fff14ab9da80e45d7945597e"
+    },
+    {
+      "path": "src/workflow.py",
+      "bytes": 9406,
+      "sha256": "6234cc07c694a60b710c780524615882200f1f55721614e0c020e4821129b048"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 66,
+      "sha256": "7a9af8f5732985458ebebf32ff2982dafe7f2f2f2ba786ef4a2c0cf4c0b1d727"
+    },
+    {
+      "path": "tests/fixtures.py",
+      "bytes": 1117,
+      "sha256": "db08e9b92e44d7cd442ccbe10505a1df98abf0bb19136419be74cb9bdaff6aa4"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "bytes": 1349,
+      "sha256": "d5d7204e3d8b6d68a18f4085ba6c03589ea5b40067d869994034c4a8ba6f4b99"
+    },
+    {
+      "path": "tests/test_calibration.py",
+      "bytes": 3152,
+      "sha256": "7527bd98749d51a9e28601a48deb1c69d10ea7a30fbd4088b2abfe2627a4a031"
+    },
+    {
+      "path": "tests/test_detector.py",
+      "bytes": 4021,
+      "sha256": "39fd8407685e58c923cb832f63896ad8cfce0a2ace2d0a3a191f9a6bf1859e22"
+    },
+    {
+      "path": "tests/test_workflow.py",
+      "bytes": 3396,
+      "sha256": "b2bb4ff2d6e5a3cbe140a3caa3512d36e572969bd8a4a82bdf70a10a20b8d23c"
+    },
+    {
+      "path": "tools/release_audit.py",
+      "bytes": 5694,
+      "sha256": "1c035d43d9b1fb842f04aa5ab1463fad6929f9b375bad4cd01d36505b02a45e4"
+    },
+    {
+      "path": "validate_runs.py",
+      "bytes": 327,
+      "sha256": "d98f8565b3fac6267a0098d2783a9a4d067e1e38c62a6716fc7fc04841a8e31d"
+    }
+  ],
+  "history_note": "Historical raw CSVs remain in preserved Git history; working-tree removal does not rewrite it.",
+  "self_hash_excluded": "docs/release/public-file-audit.json"
+}

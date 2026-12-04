@@ -1,0 +1,16 @@
+{
+  "threshold_calibration_bootstrap_sd": 0.008070981247315789,
+  "threshold_calibration95": [
+    2.0828671883872323,
+    2.115266604131325
+  ],
+  "run_cluster_sd": 0.07694128323954035,
+  "run_cluster95": [
+    1.9559291794054452,
+    2.259026167938329
+  ],
+  "run_LR": 13.205811746903237,
+  "run_df": 17,
+  "run_p": 0.7223028554972781,
+  "caution": "Threshold bootstrap holds analysis sample fixed; calibration/sample are overlapping, so do not add this in quadrature as independent variance."
+}

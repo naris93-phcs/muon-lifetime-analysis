@@ -1,0 +1,8 @@
+{
+  "file": "CH_t12_201223_1.root",
+  "event_index": 4802,
+  "census_time_us": 1.1428875268393313,
+  "production_time_us": 1.1444875553934253,
+  "explanation": "Equal-height and equal-prominence peak timing differs by one 1.6 ns sample when the height floor precedes SciPy distance filtering.",
+  "lifetime_effect_us": 3.1798555388817817e-06
+}
