@@ -1,8 +1,16 @@
 .venv/
 __pycache__/
-*.pyc
-results/
-# Raw ROOT acquisition files
-data/root/
-*.root
 *.py[cod]
+*.egg-info/
+build/
+dist/
+/results/
+/validation_outputs/
+calibration.local.json
+*.root
+data/raw/
+data/root/
+.private/
+root_investigation_*/
+root_background_*/
+temporary_audit_*/

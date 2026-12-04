@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420">
+<rect width="1400" height="420" rx="18" fill="#f8fbff"/>
+<g font-family="Arial, sans-serif"><text x="40" y="52" fill="#101b35" font-size="34" font-weight="700">Detector readout and reconstruction model</text>
+<text x="40" y="88" fill="#466184" font-size="19">Two scintillators with PMT readout; hardware channel mapping requires run-specific confirmation.</text>
+<g stroke-width="2"><rect x="40" y="134" width="400" height="178" rx="16" fill="#edf8ff" stroke="#2284ba"/><rect x="500" y="134" width="400" height="178" rx="16" fill="#f4f9ff" stroke="#287ab7"/><rect x="960" y="134" width="400" height="178" rx="16" fill="#f6f1ff" stroke="#8258b4"/></g>
+<g font-size="24" font-weight="700" fill="#174d83"><text x="64" y="177">Scintillators and PMTs</text><text x="524" y="177">Digitized ROOT waveforms</text><text x="984" y="177">Software channel roles</text></g>
+<g font-size="18" fill="#27364c"><text x="64" y="221">Prompt energy deposition</text><text x="64" y="254">Possible delayed scintillation</text><text x="64" y="287">Electronics and detector background</text>
+<text x="524" y="221">Latest t1 tree cycle</text><text x="524" y="254">time [s]</text><text x="524" y="287">channel1, channel2 [V]</text>
+<text x="984" y="221">CH1: prompt validation and veto</text><text x="984" y="254">CH2: prompt and delayed peaks</text><text x="984" y="287">Fit reconstructed scope timestamps</text></g>
+<g fill="#268dbd"><path d="M453 217h26v-8l13 14-13 14v-8h-26z"/><path d="M913 217h26v-8l13 14-13 14v-8h-26z"/></g>
+<rect x="40" y="340" width="1320" height="52" rx="10" fill="#ebe7f8"/>
+<text x="62" y="372" fill="#5a3d8b" font-size="18">Schematic only. Confirm wiring, polarity, trigger and gains; this illustration is not a calibrated detector map.</text></g></svg>

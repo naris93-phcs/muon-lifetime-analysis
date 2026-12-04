@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -48,12 +49,14 @@ class AnalysisRun:
     fit_range_stability: list[dict]
 
 
-def find_root_files() -> list[Path]:
+def find_root_files(directory: Path | None = None) -> list[Path]:
     """
     Find all ROOT files configured for the analysis.
     """
 
-    root_files = sorted(Path(DATA_DIR).glob(ROOT_FILE_PATTERN))
+    root_files = sorted(
+        Path(DATA_DIR if directory is None else directory).glob(ROOT_FILE_PATTERN)
+    )
 
     if not root_files:
         raise FileNotFoundError(f"No ROOT files found in:\n{DATA_DIR}")
@@ -129,6 +132,7 @@ def save_per_file_histogram(
 
 def process_root_file(
     file_path: Path,
+    minimum_amplitudes_v: dict[str, float] | None = None,
 ) -> tuple[list[dict], dict]:
     """
     Process one ROOT file and return its detector results
@@ -136,7 +140,7 @@ def process_root_file(
     """
 
     events = iter_root_events(file_path)
-    file_results = analyze_events(events)
+    file_results = analyze_events(events, minimum_amplitudes_v=minimum_amplitudes_v)
 
     for result in file_results:
         result.setdefault(
@@ -226,10 +230,19 @@ def save_analysis_plots(
 
 def run_analysis(
     root_files: list[Path],
+    minimum_amplitudes_v: dict[str, float] | None = None,
+    output_dir: Path | None = None,
 ) -> AnalysisRun:
     """
     Run the complete ROOT muon-lifetime workflow.
     """
+
+    if output_dir is not None:
+        output_dir = Path(output_dir)
+        if output_dir.exists():
+            raise FileExistsError(f"Choose a new output directory: {output_dir}")
+        with _output_location(output_dir):
+            return run_analysis(root_files, minimum_amplitudes_v)
 
     RESULTS_DIR.mkdir(
         parents=True,
@@ -257,7 +270,7 @@ def run_analysis(
             (
                 file_results,
                 file_summary,
-            ) = process_root_file(file_path)
+            ) = process_root_file(file_path, minimum_amplitudes_v)
 
         except ValueError as error:
             print()
@@ -337,3 +350,20 @@ def run_analysis(
         overall_summary=overall_summary,
         fit_range_stability=fit_range_stability,
     )
+
+
+@contextmanager
+def _output_location(directory: Path):
+    """Temporarily redirect imported output paths without changing config."""
+    previous = {
+        name: value
+        for name, value in globals().copy().items()
+        if isinstance(value, Path) and value.is_relative_to(RESULTS_DIR)
+    }
+    base = RESULTS_DIR
+    try:
+        for name, value in previous.items():
+            globals()[name] = directory / value.relative_to(base)
+        yield
+    finally:
+        globals().update(previous)

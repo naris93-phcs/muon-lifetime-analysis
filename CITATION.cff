@@ -15,9 +15,9 @@ repository-code: "https://github.com/naris93-phcs/muon-lifetime-analysis"
 
 abstract: >
   A modular scientific software package for analysing waveform data from
-  scintillation detectors, reconstructing stopped-muon decay events, validating
-  detector performance and estimating the atmospheric cosmic-muon lifetime
-  through maximum-likelihood inference.
+  scintillation detectors, reconstructing delayed-pulse candidates, validating
+  detector performance and estimating finite-window candidate lifetimes through
+  maximum-likelihood inference, with documented selection and background limitations.
 
 keywords:
   - particle physics
@@ -33,6 +33,4 @@ keywords:
 
 license: MIT
 
-version: "3.0"
-
-date-released: "2026-07-22"
+version: "4.0.0"

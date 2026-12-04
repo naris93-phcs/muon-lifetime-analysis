@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://github.com/naris93-phcs/muon-lifetime-analysis.git",
+    "status": 200,
+    "final_url": "https://github.com/naris93-phcs/muon-lifetime-analysis",
+    "verified": true
+  },
+  {
+    "url": "https://github.com/naris93-phcs/muon-lifetime-analysis/releases",
+    "status": 200,
+    "final_url": "https://github.com/naris93-phcs/muon-lifetime-analysis/releases",
+    "verified": true
+  },
+  {
+    "url": "https://img.shields.io/badge/Analysis-Uproot-orange?style=for-the-badge",
+    "status": 200,
+    "final_url": "https://img.shields.io/badge/Analysis-Uproot-orange?style=for-the-badge",
+    "verified": true
+  },
+  {
+    "url": "https://img.shields.io/badge/Data-ROOT-00A7E1?style=for-the-badge",
+    "status": 200,
+    "final_url": "https://img.shields.io/badge/Data-ROOT-00A7E1?style=for-the-badge",
+    "verified": true
+  },
+  {
+    "url": "https://img.shields.io/badge/License-MIT-success?style=for-the-badge",
+    "status": 200,
+    "final_url": "https://img.shields.io/badge/License-MIT-success?style=for-the-badge",
+    "verified": true
+  },
+  {
+    "url": "https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white",
+    "status": 200,
+    "final_url": "https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white",
+    "verified": true
+  },
+  {
+    "url": "https://img.shields.io/badge/Version-v4.0.0-6f42c1?style=for-the-badge",
+    "status": 200,
+    "final_url": "https://img.shields.io/badge/Version-v4.0.0-6f42c1?style=for-the-badge",
+    "verified": true
+  }
+]

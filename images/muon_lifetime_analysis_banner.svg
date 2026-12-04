@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#041526"/><stop offset="1" stop-color="#14102c"/></linearGradient></defs>
+<rect width="1400" height="420" rx="20" fill="url(#bg)"/>
+<g fill="#67e7ff" opacity=".55"><circle cx="1280" cy="44" r="2"/><circle cx="1180" cy="102" r="1.5"/><circle cx="1320" cy="123" r="2"/><circle cx="1130" cy="44" r="1"/></g>
+<g font-family="Arial, sans-serif"><text x="56" y="78" fill="#f2f7ff" font-size="44" font-weight="700">COSMIC MUON LIFETIME ANALYSIS</text>
+<text x="56" y="118" fill="#71cef2" font-size="20">Detector-calibrated candidates · Finite-window likelihood · Reproducible validation</text>
+<g fill="#081c30" stroke="#38baf2" stroke-width="1.5"><rect x="56" y="164" width="400" height="184" rx="15"/><rect x="500" y="164" width="400" height="184" rx="15"/></g>
+<rect x="944" y="164" width="400" height="184" rx="15" fill="#17152e" stroke="#a77aff" stroke-width="1.5"/>
+<g font-size="24" font-weight="700" fill="#6de8ff"><text x="80" y="207">ROOT WAVEFORMS</text><text x="524" y="207">DETECTOR CALIBRATION</text></g>
+<text x="968" y="207" font-size="24" font-weight="700" fill="#c59aff">CANDIDATE LIFETIME</text>
+<g fill="#d5e5f6" font-size="18"><text x="80" y="250">Finite sample checks</text><text x="80" y="284">Prompt and delayed pulses</text><text x="80" y="318">Private experimental inputs</text>
+<text x="524" y="250">0.4–0.8 µs control pulses</text><text x="524" y="284">95th-percentile amplitude floors</text><text x="524" y="318">Exact dataset fingerprints</text>
+<text x="968" y="250">Nominal fit: 0.8–6 µs</text><text x="968" y="284">Finite-window likelihood</text><text x="968" y="318">Statistical and selection limits</text></g>
+<g fill="#66ddff"><path d="M468 247h20v-7l10 12-10 12v-7h-20z"/><path d="M912 247h20v-7l10 12-10 12v-7h-20z"/></g>
+<text x="56" y="391" fill="#a9bbdb" font-size="16" letter-spacing="1">CALIBRATED ANALYSIS · LEGACY BASELINE · REPRODUCIBLE TESTS</text></g></svg>

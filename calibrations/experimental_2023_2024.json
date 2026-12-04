@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "selection": "early_control_amplitude",
+  "quantile": 0.95,
+  "control_window_us": [
+    0.4,
+    0.8
+  ],
+  "control_search_start_us": 0.3,
+  "time_unit": "s",
+  "voltage_unit": "V",
+  "detector_settings": {
+    "BASELINE_END_US": -0.1,
+    "TRIGGER_START_US": -0.1,
+    "TRIGGER_END_US": 0.2,
+    "TRIGGER_MIN_SIGMA": 20.0,
+    "DECAY_SEARCH_START_US": 0.8,
+    "DECAY_SEARCH_END_US": 9.0,
+    "DELAYED_HEIGHT_SIGMA": 6.0,
+    "DELAYED_PROMINENCE_SIGMA": 6.0,
+    "MIN_PEAK_DISTANCE_NS": 40.0,
+    "MIN_PEAK_WIDTH_NS": 2.0,
+    "COINCIDENCE_WINDOW_NS": 40.0,
+    "CH1_VETO_SIGMA": 8.0,
+    "CH1_TO_CH2_MAX_RATIO": 0.2,
+    "ONE_CANDIDATE_PER_EVENT": true
+  },
+  "files": {
+    "CH_t12_090124.root": {
+      "sha256": "16c5058a70889c90b7892019167fb9485ccc91733d617f42ae61d0c66705574a",
+      "size_bytes": 784378610,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.08243750147521493,
+      "control_peak_count": 4497
+    },
+    "CH_t12_100124.root": {
+      "sha256": "cebc6323e4e8438a0dc0b2719e2655103927f992148a4fc6bc384395d0492934",
+      "size_bytes": 771603964,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.061859374493360514,
+      "control_peak_count": 1665
+    },
+    "CH_t12_110124_1.root": {
+      "sha256": "bb974e5070d15bd93b04f6eb9870b7468926d4f6b4b0986b4fc033b9c86f61e7",
+      "size_bytes": 536544232,
+      "entries": 11407,
+      "status": "calibrated",
+      "threshold_v": 0.0536132806912064,
+      "control_peak_count": 844
+    },
+    "CH_t12_110124_2.root": {
+      "sha256": "d68d2afba9e188dc96b24cbfc842f1c9ab538e30a1b7bad8a24580044e15b344",
+      "size_bytes": 762838932,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.054843749199062514,
+      "control_peak_count": 1868
+    },
+    "CH_t12_120124.root": {
+      "sha256": "16668d0f82252a3f189bd02f7c3a481ac66b96aed9d74476f0869f0f1388acf5",
+      "size_bytes": 764446397,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.05632812455296512,
+      "control_peak_count": 2269
+    },
+    "CH_t12_121223_1.root": {
+      "sha256": "b4fa16c381dda0439f64dd5fae2f1a4361420da508d4397fe67fb6d042ffd568",
+      "size_bytes": 1444645651,
+      "entries": 15250,
+      "status": "calibrated",
+      "threshold_v": 0.03497109399177128,
+      "control_peak_count": 11235
+    },
+    "CH_t12_131223_1.root": {
+      "sha256": "89136a5cf1e9e454244bc47d58087c5290d9012b43217ae3328499dde38e9081",
+      "size_bytes": 1264620237,
+      "entries": 13811,
+      "status": "calibrated",
+      "threshold_v": 0.04350000005215402,
+      "control_peak_count": 9297
+    },
+    "CH_t12_141223_1.root": {
+      "sha256": "b8b053d880cf6e9dcaec8f478a358d6e53ac719809f1dc9f6d38c3351f011020",
+      "size_bytes": 235948412,
+      "entries": 2574,
+      "status": "calibrated",
+      "threshold_v": 0.043085937993600866,
+      "control_peak_count": 1778
+    },
+    "CH_t12_141223_2.root": {
+      "sha256": "bba13b1fc6bead3e05bc221b6dd8030e9f73eaa6d77018399584ca148458ea76",
+      "size_bytes": 1574093739,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.17428124435245967,
+      "control_peak_count": 204
+    },
+    "CH_t12_150124.root": {
+      "sha256": "71d1c66c60484ab1b22e1e2f09837ae2bcc4b0b3f12196916272905f27d4e110",
+      "size_bytes": 545912986,
+      "entries": 16355,
+      "status": "excluded",
+      "reason": "CH1 identically zero; initial entry also mismatches array lengths.",
+      "control_peak_count": 0
+    },
+    "CH_t12_170124.root": {
+      "sha256": "a33a2cfe29abfcd10b7ea2fb35bcc16ee1d730b23f49a5f9dcb04bd3f60985f6",
+      "size_bytes": 778733994,
+      "entries": 16383,
+      "status": "calibrated",
+      "threshold_v": 0.059460936859250024,
+      "control_peak_count": 2179
+    },
+    "CH_t12_191223.root": {
+      "sha256": "f9b2822eb20f66db805bcfaecc533b7f1b6c02dbe3fcae764296c373ff65d05a",
+      "size_bytes": 1548002313,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.0634374991059303,
+      "control_peak_count": 2723
+    },
+    "CH_t12_201223_1.root": {
+      "sha256": "1c7a962d46dc9672a6a66d637538cd55573b6d8ed6214329d16a1720ac9106da",
+      "size_bytes": 1552704795,
+      "entries": 16383,
+      "status": "calibrated",
+      "threshold_v": 0.06085156220942725,
+      "control_peak_count": 2872
+    },
+    "CH_t12_211223_1.root": {
+      "sha256": "aeaab956249835eb8505c928a93a67f22bf534f378e77be6a753d51c15ec7141",
+      "size_bytes": 612860730,
+      "entries": 6594,
+      "status": "calibrated",
+      "threshold_v": 0.04178125010803334,
+      "control_peak_count": 6764
+    },
+    "CH_t12_211223_2.root": {
+      "sha256": "09829af318761d514ee821188107063729c8e1e414e9eaf4dee220950ddda0fa",
+      "size_bytes": 487061435,
+      "entries": 5127,
+      "status": "calibrated",
+      "threshold_v": 0.05837500020861624,
+      "control_peak_count": 1357
+    },
+    "CH_t12_221223_1.root": {
+      "sha256": "ecbd7e8a55632aa0614787ed84977398301f60e8ec043a788278ef96b47e3b91",
+      "size_bytes": 1077066530,
+      "entries": 11256,
+      "status": "calibrated",
+      "threshold_v": 0.060156250372529,
+      "control_peak_count": 2292
+    },
+    "CH_t12_221223_2.root": {
+      "sha256": "100d12b7a2fc84c8f609d3fdc8e598961126c7a43aea2c3d7c979523b30ac9e4",
+      "size_bytes": 779212110,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.053185547282919236,
+      "control_peak_count": 3870
+    },
+    "CH_t12_271223_1.root": {
+      "sha256": "b9c104941a01eb7cae3650c79e4e73b6e75c5ac95d9a25656199203c1b20e4cd",
+      "size_bytes": 1526481831,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.05965625084936611,
+      "control_peak_count": 3329
+    },
+    "CH_t12_291223_1.root": {
+      "sha256": "6b8e188657e7bfc93c07364e0196248cccc77ddb7320a24ea3e5478a0175f34e",
+      "size_bytes": 773680929,
+      "entries": 16384,
+      "status": "calibrated",
+      "threshold_v": 0.06568749882280824,
+      "control_peak_count": 1373
+    }
+  },
+  "thresholds_v": {
+    "CH_t12_090124.root": 0.08243750147521493,
+    "CH_t12_100124.root": 0.061859374493360514,
+    "CH_t12_110124_1.root": 0.0536132806912064,
+    "CH_t12_110124_2.root": 0.054843749199062514,
+    "CH_t12_120124.root": 0.05632812455296512,
+    "CH_t12_121223_1.root": 0.03497109399177128,
+    "CH_t12_131223_1.root": 0.04350000005215402,
+    "CH_t12_141223_1.root": 0.043085937993600866,
+    "CH_t12_141223_2.root": 0.17428124435245967,
+    "CH_t12_170124.root": 0.059460936859250024,
+    "CH_t12_191223.root": 0.0634374991059303,
+    "CH_t12_201223_1.root": 0.06085156220942725,
+    "CH_t12_211223_1.root": 0.04178125010803334,
+    "CH_t12_211223_2.root": 0.05837500020861624,
+    "CH_t12_221223_1.root": 0.060156250372529,
+    "CH_t12_221223_2.root": 0.053185547282919236,
+    "CH_t12_271223_1.root": 0.05965625084936611,
+    "CH_t12_291223_1.root": 0.06568749882280824
+  },
+  "excluded_files": {
+    "CH_t12_150124.root": "CH1 identically zero; initial entry also mismatches array lengths."
+  },
+  "provenance": {
+    "source": "Reviewed 4 December 2026 investigation; thresholds preserved exactly",
+    "previous_schema_version": 1
+  },
+  "interpretation": "Dataset-bound operational pulse selection, not an absolute detector calibration."
+}
